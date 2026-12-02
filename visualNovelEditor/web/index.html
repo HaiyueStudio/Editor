@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>海月视觉小说编辑器</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span aria-hidden="true">◐</span><h1>视觉小说编辑器</h1></div>
+    <div class="locator"><hy-input id="project-path" aria-label="项目目录" placeholder="项目目录或 story.json"></hy-input><hy-button id="open">打开</hy-button><hy-button id="new-project">新建</hy-button></div>
+    <div class="top-actions"><hy-button id="undo" disabled>撤销</hy-button><hy-button id="redo" disabled>重做</hy-button><hy-button id="validate" disabled>校验</hy-button><hy-button id="save" variant="primary" disabled>保存</hy-button></div>
+  </header>
+  <section class="toolbar" aria-label="工作台工具">
+    <div class="project-name"><strong id="project-title">选择项目</strong><hy-tag id="project-state" size="small" hidden></hy-tag></div>
+    <hy-segmented id="workspace-mode" size="small" aria-label="工作区"></hy-segmented>
+    <div class="route-tools"><hy-select id="route" label="路线"></hy-select><hy-button id="route-preview">模拟</hy-button><label><input type="checkbox" id="layout-qa">多语言排版预检（390 px）</label><hy-button id="play" variant="primary">试玩</hy-button></div>
+  </section>
+  <hy-alert id="banner" hidden></hy-alert>
+  <main>
+    <nav aria-label="章节">
+      <div class="nav-heading"><h2>章节</h2><hy-button id="add-chapter" size="small" aria-label="插入章节" disabled>新增</hy-button></div>
+      <div id="outline"></div>
+      <h2>查找</h2>
+      <hy-input id="search" type="search" aria-label="搜索章节" placeholder="台词、节点或视角"></hy-input>
+      <div class="nav-actions"><hy-button id="recover" hidden>恢复草稿</hy-button><hy-button id="export" block>导出试玩包</hy-button></div>
+    </nav>
+    <section class="workspace" aria-label="台本与剧情图">
+      <div class="pane-head"><div><p id="subhead">场景写作</p><h2 id="chapter-title">台本</h2></div>
+        <div class="actions"><hy-select id="new-kind" label="事件类型"></hy-select><hy-button id="insert">插入</hy-button></div>
+      </div>
+      <div id="events" class="event-list"></div>
+      <section id="map" hidden aria-label="剧情连接图"></section>
+    </section>
+    <aside aria-label="属性与预览">
+      <hy-segmented id="inspector-mode" size="small" aria-label="编辑面板"></hy-segmented>
+      <div id="properties"></div>
+      <div id="stage-panel" hidden></div>
+      <div id="checks" hidden></div>
+      <div id="preview" hidden><iframe id="frame" title="视觉小说预览" allow="autoplay"></iframe></div>
+    </aside>
+  </main>
+  <footer><span id="status" role="status" aria-live="polite">正在连接项目…</span><span id="revision"></span></footer>
+  <dialog id="chapter-dialog">
+    <h2>在当前事件后插入章节</h2>
+    <label>章节标题 <hy-input id="chapter-name" aria-label="章节标题"></hy-input></label>
+    <label>章节 ID <hy-input id="chapter-id" aria-label="章节 ID" placeholder="chapter-2"></hy-input></label>
+    <div class="actions"><hy-button id="cancel-chapter">取消</hy-button><hy-button id="create-chapter" variant="primary">插入</hy-button></div>
+  </dialog>
+  <dialog id="project-dialog">
+    <h2>新建视觉小说</h2>
+    <label>项目保存目录 <hy-input id="new-path" aria-label="项目保存目录"></hy-input></label>
+    <label>项目 ID <hy-input id="new-id" aria-label="项目 ID" placeholder="story-name"></hy-input></label>
+    <label>项目标题 <hy-input id="new-title" aria-label="项目标题"></hy-input></label>
+    <div class="actions"><hy-button id="cancel-new">取消</hy-button><hy-button id="create" variant="primary">创建</hy-button></div>
+  </dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

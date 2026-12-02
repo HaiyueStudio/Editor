@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "aiNeutral": true,
   "packages": {
+    "@haiyue/visual-novel-editor": { "allow": ["@haiyue/editor-platform", "@haiyue/editor-plugin-sdk", "@haiyue/ui", "@haiyue/engine", "@haiyue/extensions"] },
     "@haiyue/image-editor": { "allow": ["@haiyue/engine", "@haiyue/editor-plugin-sdk", "@haiyue/editor-platform", "@haiyue/editor-shell", "@haiyue/editor-app-kit", "@haiyue/ui"] },
     "@haiyue/editor-plugin-sdk": { "allow": [] },
     "@haiyue/editor-platform": { "allow": ["@haiyue/editor-plugin-sdk"] },

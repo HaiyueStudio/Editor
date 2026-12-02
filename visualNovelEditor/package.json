@@ -1,0 +1,17 @@
+{
+  "name": "@haiyue/visual-novel-editor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "prepare:local": "node scripts/prepare.mjs",
+    "build": "node scripts/build.mjs",
+    "typecheck": "node scripts/check-source.mjs",
+    "test": "node --test test/*.test.mjs",
+    "start": "node src/server.mjs"
+  },
+  "dependencies": {
+    "@haiyue/editor-platform": "0.1.0"
+  }
+}

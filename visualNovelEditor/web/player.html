@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>视觉小说试玩</title>
+<link rel="stylesheet" href="./player.css">
+<main>
+  <div class="viewport">
+    <canvas id="stage" width="1280" height="720" tabindex="0" aria-label="故事舞台"></canvas>
+    <div id="start-card"><div class="start-actions">
+      <button id="play" disabled>开始试玩</button><button id="free-play" hidden>自由选择</button>
+    </div></div>
+  </div>
+  <p id="reading" aria-live="polite"></p>
+  <div id="choices"></div>
+  <div id="toolbar" hidden>
+    <button id="next">继续</button>
+    <button id="save">存档</button>
+    <button id="load">读档</button>
+    <button id="checkpoint">返回上次选择</button>
+    <button id="restart">重新开始</button>
+  </div>
+  <details hidden id="qa-history"><summary>对白历史 · 排版预检</summary><ol id="history-entries"></ol></details>
+  <p id="status" role="status">正在准备舞台…</p>
+</main>
+<script type="module" src="./player.js"></script>
+</html>
